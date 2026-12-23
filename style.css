@@ -1,0 +1,268 @@
+* {
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #fff5f7;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(120, 0, 30, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 1030;
+}
+
+.navbar-brand {
+    font-family: 'Pacifico', cursive;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    position: relative;
+    overflow: hidden;
+    padding: 90px 20px 60px;
+}
+
+.hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 4rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+}
+
+.heart-icon {
+    font-size: 80px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+/* HIDDEN MESSAGE */
+.hidden-message {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.hidden-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* SECTIONS */
+.section {
+    padding: 100px 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    color: #e91e63;
+    margin-bottom: 20px;
+}
+
+/* REASON CARDS */
+.reason-card {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    cursor: pointer;
+    height: 100%;
+}
+
+.reason-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.reason-card i {
+    font-size: 45px;
+    color: #ff416c;
+    margin-bottom: 20px;
+}
+
+.reason-card.clicked {
+    transform: scale(1.03);
+    background: #fff0f3;
+    border: 2px solid #ff85a2;
+}
+
+/* LETTER */
+.letter-section {
+    padding: 100px 20px;
+    background: #ffe1e8;
+}
+
+.letter-box {
+    display: none;
+    max-width: 700px;
+    margin: 40px auto 0;
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    animation: letterOpen 0.8s ease;
+}
+
+.letter-box.show {
+    display: block;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* QUESTION */
+.question-section {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg, #7b1e3a, #d6336c);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 20px;
+}
+
+.question-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.heart-big {
+    font-size: 80px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.question-section h1 {
+    font-family: 'Pacifico', cursive;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 64px;
+    position: relative;
+}
+
+#yesButton {
+    position: relative;
+    z-index: 25;
+}
+
+#noButton {
+    z-index: 20;
+    transition: left 0.15s ease, top 0.15s ease;
+}
+
+/* YES MESSAGE */
+#yesMessage {
+    display: none;
+    margin-top: 50px;
+    animation: pop 0.7s ease;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* MUSIC */
+.music-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: #e91e63;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    cursor: pointer;
+}
+
+/* FLOATING HEARTS */
+.floating-heart {
+    position: fixed;
+    bottom: -20px;
+    color: #ff4b6e;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #4a1024;
+    color: white;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
